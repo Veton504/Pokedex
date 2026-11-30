@@ -6,6 +6,39 @@ let evolutionCache = {};
 let offset = 0;
 let currentIndex = 0;
 
+function init() {
+  initPageListeners();
+  initDialogListeners();
+  loadPokemonList();
+}
+
+function initPageListeners() {
+  document
+    .getElementById("loadMoreButton")
+    .addEventListener("click", loadPokemonList);
+  document
+    .getElementById("searchButton")
+    .addEventListener("click", searchPokemon);
+  document
+    .getElementById("searchInput")
+    .addEventListener("input", resetSearchIfEmpty);
+}
+
+function initDialogListeners() {
+  document
+    .getElementById("closeDialogButton")
+    .addEventListener("click", closeDialog);
+  document
+    .getElementById("pokemonDialog")
+    .addEventListener("click", closeDialogOnOutsideClick);
+  document
+    .getElementById("nextButton")
+    .addEventListener("click", () => showAdjacentPokemon(1));
+  document
+    .getElementById("prevButton")
+    .addEventListener("click", () => showAdjacentPokemon(-1));
+}
+
 async function loadPokemonList() {
   setLoading(true);
   let response = await fetch(
@@ -199,27 +232,3 @@ function getPokemonCardTemplate(pokemon, index) {
       </button>
     </li>`;
 }
-
-document
-  .getElementById("loadMoreButton")
-  .addEventListener("click", loadPokemonList);
-document
-  .getElementById("closeDialogButton")
-  .addEventListener("click", closeDialog);
-document
-  .getElementById("pokemonDialog")
-  .addEventListener("click", closeDialogOnOutsideClick);
-document
-  .getElementById("nextButton")
-  .addEventListener("click", () => showAdjacentPokemon(1));
-document
-  .getElementById("prevButton")
-  .addEventListener("click", () => showAdjacentPokemon(-1));
-document
-  .getElementById("searchButton")
-  .addEventListener("click", searchPokemon);
-document
-  .getElementById("searchInput")
-  .addEventListener("input", resetSearchIfEmpty);
-
-loadPokemonList();
