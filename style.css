@@ -45,7 +45,6 @@
   background-color: #a8a878;
 }
 
-
 .type-poison {
   background-color: #a040a0;
 }
@@ -98,7 +97,6 @@
   background-color: #a890f0;
 }
 
-
 .loading-screen {
   position: fixed;
   inset: 0;
@@ -114,7 +112,6 @@
   display: none;
 }
 
-
 #pokemonDialog {
   padding: 0;
 }
@@ -122,7 +119,6 @@
 #dialogContent {
   padding: 16px;
 }
-
 
 body:has(dialog[open]) {
   overflow: hidden;
@@ -141,10 +137,13 @@ header {
   gap: 8px;
 }
 
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
 }
 
 header,
@@ -163,7 +162,6 @@ header {
   display: block;
   margin: 24px auto;
 }
-
 
 #pokemonDialog {
   border: none;
