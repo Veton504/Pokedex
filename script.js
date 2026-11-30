@@ -124,16 +124,11 @@ async function renderEvolution(pokemon) {
   document.getElementById("evolution").textContent = "Evolution: " + names;
 }
 
-function showNextPokemon() {
-  currentIndex++;
+function showAdjacentPokemon(step) {
+  currentIndex += step;
   if (currentIndex >= shownPokemon.length) {
     currentIndex = 0;
   }
-  renderDialogContent();
-}
-
-function showPreviousPokemon() {
-  currentIndex--;
   if (currentIndex < 0) {
     currentIndex = shownPokemon.length - 1;
   }
@@ -216,10 +211,10 @@ document
   .addEventListener("click", closeDialogOnOutsideClick);
 document
   .getElementById("nextButton")
-  .addEventListener("click", showNextPokemon);
+  .addEventListener("click", () => showAdjacentPokemon(1));
 document
   .getElementById("prevButton")
-  .addEventListener("click", showPreviousPokemon);
+  .addEventListener("click", () => showAdjacentPokemon(-1));
 document
   .getElementById("searchButton")
   .addEventListener("click", searchPokemon);
