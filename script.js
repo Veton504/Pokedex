@@ -75,8 +75,7 @@ function renderPokemonList() {
 function searchPokemon() {
   let term = document.getElementById("searchInput").value.trim().toLowerCase();
   if (term.length === 0) {
-    shownPokemon = loadedPokemon;
-    renderPokemonList();
+    showAllPokemon();
     return;
   }
   if (term.length < 3) {
@@ -85,6 +84,18 @@ function searchPokemon() {
   }
   shownPokemon = loadedPokemon.filter((pokemon) => pokemon.name.includes(term));
   renderPokemonList();
+}
+
+function showAllPokemon() {
+  shownPokemon = loadedPokemon;
+  renderPokemonList();
+}
+
+function resetSearchIfEmpty() {
+  let term = document.getElementById("searchInput").value.trim();
+  if (term.length === 0) {
+    showAllPokemon();
+  }
 }
 
 function showSearchHint() {
@@ -212,5 +223,8 @@ document
 document
   .getElementById("searchButton")
   .addEventListener("click", searchPokemon);
+document
+  .getElementById("searchInput")
+  .addEventListener("input", resetSearchIfEmpty);
 
 loadPokemonList();
