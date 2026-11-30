@@ -51,7 +51,6 @@ async function loadEvolutionChain(pokemon) {
   return chainData.chain;
 }
 
-
 function getEvolutionNames(chain) {
   let names = [capitalize(chain.species.name)];
   let next = chain.evolves_to[0];
@@ -81,10 +80,15 @@ function searchPokemon() {
     return;
   }
   if (term.length < 3) {
+    showSearchHint();
     return;
   }
   shownPokemon = loadedPokemon.filter((pokemon) => pokemon.name.includes(term));
   renderPokemonList();
+}
+
+function showSearchHint() {
+  document.getElementById("pokemonList").innerHTML = getSearchHintTemplate();
 }
 
 function openDialog(index) {
@@ -94,13 +98,11 @@ function openDialog(index) {
 }
 
 function renderDialogContent() {
-  
   let pokemon = shownPokemon[currentIndex];
   document.getElementById("dialogContent").innerHTML =
     getDialogTemplate(pokemon);
-  renderEvolution(pokemon); // NEU
+  renderEvolution(pokemon);
 }
-
 
 async function renderEvolution(pokemon) {
   let chain = await loadEvolutionChain(pokemon);
@@ -169,12 +171,16 @@ function getDialogTemplate(pokemon) {
       <img src="${getPokemonImage(pokemon)}" alt="${capitalize(pokemon.name)}" data-id="dialog-image" width="200">
       <div>${getTypesTemplate(pokemon)}</div>
       <div>${getStatsTemplate(pokemon)}</div>
-      <p id="evolution">Loading evolution...</p> <!-- NEU -->
+      <p id="evolution">Loading evolution...</p>
     </div>`;
 }
 
 function getNotFoundTemplate() {
   return `<li><p data-id="not-found">No match found.</p></li>`;
+}
+
+function getSearchHintTemplate() {
+  return `<li><p data-id="search-hint">Please enter at least 3 letters.</p></li>`;
 }
 
 function getPokemonCardTemplate(pokemon, index) {
